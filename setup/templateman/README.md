@@ -6,7 +6,7 @@ Install TemplateMan CLI
 
 | name | description | required | default |
 | --- | --- | --- | --- |
-| `token` | <p>GitHub Token</p> | `true` | `{{ github.token }}` |
+| `token` | <p>GitHub token that can read the private projectdiscovery/templateman repository</p> | `true` | `""` |
 | `version` | <p>Setup with specific version</p> | `false` | `latest` |
 | `go-version` | <p>Specify Go version</p> | `false` | `stable` |
 
@@ -21,10 +21,10 @@ This action is a `composite` action.
 - uses: projectdiscovery/actions/setup/templateman@v1
   with:
     token:
-    # GitHub Token
+    # GitHub token that can read the private projectdiscovery/templateman repository
     #
     # Required: true
-    # Default: {{ github.token }}
+    # Default: ""
 
     version:
     # Setup with specific version

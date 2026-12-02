@@ -3,9 +3,8 @@ description: "Install TemplateMan CLI"
 
 inputs:
   token:
-    description: 'GitHub Token'
+    description: 'GitHub token that can read the private projectdiscovery/templateman repository'
     required: true
-    default: '{{ github.token }}'
   version:
     description: 'Setup with specific version'
     required: false
@@ -18,6 +17,13 @@ inputs:
 runs:
   using: "composite"
   steps:
+    # The runner doesn't enforce required: true, so an omitted token arrives
+    # as an empty string (actions/runner#1070).
+    - if: inputs.token == ''
+      run: |
+        echo "::error::token is empty: set it to a token that can read projectdiscovery/templateman"
+        exit 1
+      shell: bash
     - uses: projectdiscovery/actions/setup/go@v1
       with:
         go-version: '${{ inputs.go-version }}'
