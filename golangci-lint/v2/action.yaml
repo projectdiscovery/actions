@@ -1,20 +1,80 @@
 name: 'GolangCI Lint v2'
 description: 'Run GolangCI Lint v2'
 
+# Inputs other than timeout mirror golangci/golangci-lint-action@v9. The last
+# step forwards every input, so upstream's own defaults never apply: the
+# defaults here repeat them, and upstream fails on an empty boolean input.
 inputs:
   version:
-    description: 'GolangCI Lint version'
+    description: 'GolangCI Lint version. With `install-mode: binary`, use `v2.3`, `v2.3.4`, or `latest`; when empty, the version comes from the `github.com/golangci/golangci-lint/v2` requirement in go.mod, then from `version-file`, and is otherwise `latest`. With `goinstall`, use `v2.3.4`, `latest`, or a commit hash; empty means `latest`. Ignored with `none`'
     required: false
-    default: 'latest'
+    default: ''
+  version-file:
+    description: 'Path to a `.golangci-lint-version` or `.tool-versions` file to read the version from, relative to the project root or `working-directory`. Used only with `install-mode: binary`, when `version` is empty and go.mod does not require `github.com/golangci/golangci-lint/v2`'
+    required: false
+    default: ''
+  install-mode:
+    description: 'How to install golangci-lint: `binary`, `goinstall`, or `none` to use the golangci-lint already in `PATH`'
+    required: false
+    default: 'binary'
+  install-only:
+    description: 'Install golangci-lint without running it'
+    required: false
+    default: 'false'
+  working-directory:
+    description: 'Directory to run golangci-lint in. Defaults to the project root'
+    required: false
+    default: ''
+  github-token:
+    description: 'Token used by `only-new-issues` to fetch the pull request or push diff'
+    required: false
+    default: '${{ github.token }}'
+  verify:
+    description: 'Validate the golangci-lint configuration file against its JSON schema'
+    required: false
+    default: 'true'
+  only-new-issues:
+    description: 'On `pull_request`, `pull_request_target`, `push`, and `merge_group` events, report only new issues'
+    required: false
+    default: 'false'
   args:
     description: 'Run with arguments'
     required: false
-    default: '--timeout=30m'
+    default: ''
+  timeout:
+    description: 'Value for the golangci-lint `--timeout` flag, such as `30m`. It overrides `run.timeout` from the configuration, and a `--timeout` in `args` overrides it. When empty, no flag is passed, so `run.timeout` applies; without either, golangci-lint v2 has no timeout'
+    required: false
+    default: '30m'
+  skip-cache:
+    description: 'Disable all caching, including the cache step of this action. Takes precedence over the other cache inputs'
+    required: false
+    default: 'false'
+  skip-save-cache:
+    description: 'Restore the golangci-lint-action cache without saving it. The cache step of this action still saves when its key misses'
+    required: false
+    default: 'false'
+  cache-invalidation-interval:
+    description: 'Number of days after which golangci-lint-action starts a new cache'
+    required: false
+    default: '7'
+  problem-matchers:
+    description: 'Use the problem matchers embedded in golangci-lint-action'
+    required: false
+    default: 'false'
+  debug:
+    description: 'Comma-separated debug options: `cache`, `clean`'
+    required: false
+    default: ''
+  experimental:
+    description: 'Comma-separated experimental options: `automatic-module-directories`, `no-run-logs-group`'
+    required: false
+    default: ''
 
 runs:
   using: "composite"
   steps:
     - uses: actions/cache@v6
+      if: inputs.skip-cache != 'true'
       with:
         path: |
           ~/.cache/golangci-lint
@@ -23,4 +83,18 @@ runs:
     - uses: golangci/golangci-lint-action@v9
       with:
         version: ${{ inputs.version }}
-        args: ${{ inputs.args }}
+        version-file: ${{ inputs.version-file }}
+        install-mode: ${{ inputs.install-mode }}
+        install-only: ${{ inputs.install-only }}
+        working-directory: ${{ inputs.working-directory }}
+        github-token: ${{ inputs.github-token }}
+        verify: ${{ inputs.verify }}
+        only-new-issues: ${{ inputs.only-new-issues }}
+        # golangci-lint keeps the last --timeout, so one in args overrides this.
+        args: ${{ inputs.timeout && format('--timeout={0} ', inputs.timeout) || '' }}${{ inputs.args }}
+        skip-cache: ${{ inputs.skip-cache }}
+        skip-save-cache: ${{ inputs.skip-save-cache }}
+        cache-invalidation-interval: ${{ inputs.cache-invalidation-interval }}
+        problem-matchers: ${{ inputs.problem-matchers }}
+        debug: ${{ inputs.debug }}
+        experimental: ${{ inputs.experimental }}
