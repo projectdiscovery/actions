@@ -1,8 +1,8 @@
 name: 'GolangCI Lint v2'
 description: 'Run GolangCI Lint v2'
 
-# Inputs other than timeout mirror golangci/golangci-lint-action@v9. The last
-# step forwards every input, so upstream's own defaults never apply: the
+# Inputs other than timeout mirror golangci/golangci-lint-action@v9. This
+# action forwards every input, so upstream's own defaults never apply: the
 # defaults here repeat them, and upstream fails on an empty boolean input.
 inputs:
   version:
@@ -46,11 +46,11 @@ inputs:
     required: false
     default: '30m'
   skip-cache:
-    description: 'Disable all caching, including the cache step of this action. Takes precedence over the other cache inputs'
+    description: 'Disable all caching. Takes precedence over the other cache inputs'
     required: false
     default: 'false'
   skip-save-cache:
-    description: 'Restore the golangci-lint-action cache without saving it. The cache step of this action still saves when its key misses'
+    description: 'Restore the golangci-lint-action cache without saving it'
     required: false
     default: 'false'
   cache-invalidation-interval:
@@ -73,13 +73,6 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: actions/cache@v6
-      if: inputs.skip-cache != 'true'
-      with:
-        path: |
-          ~/.cache/golangci-lint
-        key: golangci-lint_${{ runner.os }}
-        restore-keys: golangci-lint_
     - uses: golangci/golangci-lint-action@v9
       with:
         version: ${{ inputs.version }}

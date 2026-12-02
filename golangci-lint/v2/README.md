@@ -16,8 +16,8 @@ Run GolangCI Lint v2
 | `only-new-issues` | <p>On <code>pull_request</code>, <code>pull_request_target</code>, <code>push</code>, and <code>merge_group</code> events, report only new issues</p> | `false` | `false` |
 | `args` | <p>Run with arguments</p> | `false` | `""` |
 | `timeout` | <p>Value for the golangci-lint <code>--timeout</code> flag, such as <code>30m</code>. It overrides <code>run.timeout</code> from the configuration, and a <code>--timeout</code> in <code>args</code> overrides it. When empty, no flag is passed, so <code>run.timeout</code> applies; without either, golangci-lint v2 has no timeout</p> | `false` | `30m` |
-| `skip-cache` | <p>Disable all caching, including the cache step of this action. Takes precedence over the other cache inputs</p> | `false` | `false` |
-| `skip-save-cache` | <p>Restore the golangci-lint-action cache without saving it. The cache step of this action still saves when its key misses</p> | `false` | `false` |
+| `skip-cache` | <p>Disable all caching. Takes precedence over the other cache inputs</p> | `false` | `false` |
+| `skip-save-cache` | <p>Restore the golangci-lint-action cache without saving it</p> | `false` | `false` |
 | `cache-invalidation-interval` | <p>Number of days after which golangci-lint-action starts a new cache</p> | `false` | `7` |
 | `problem-matchers` | <p>Use the problem matchers embedded in golangci-lint-action</p> | `false` | `false` |
 | `debug` | <p>Comma-separated debug options: <code>cache</code>, <code>clean</code></p> | `false` | `""` |
@@ -94,13 +94,13 @@ This action is a `composite` action.
     # Default: 30m
 
     skip-cache:
-    # Disable all caching, including the cache step of this action. Takes precedence over the other cache inputs
+    # Disable all caching. Takes precedence over the other cache inputs
     #
     # Required: false
     # Default: false
 
     skip-save-cache:
-    # Restore the golangci-lint-action cache without saving it. The cache step of this action still saves when its key misses
+    # Restore the golangci-lint-action cache without saving it
     #
     # Required: false
     # Default: false
