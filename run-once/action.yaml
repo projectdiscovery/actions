@@ -1,0 +1,25 @@
+name: 'Run once'
+description: 'Skip a run whose work an older run of the same workflow already does'
+
+inputs:
+  token:
+    description: 'Token with `actions: read` and `contents: read` permissions, used to list workflow runs and read the merge commit of a `pull_request` run. Defaults to `github.token`'
+    required: false
+    default: ''
+
+outputs:
+  skip:
+    description: 'Whether to skip this run. `true` when this workflow has older runs (lower `run_number`) on the same git tree, triggered by `push` or `pull_request`, at least one of them by the other event, and the oldest of them is still running or concluded `success`. A `pull_request` run behind its base branch is `false`, because no `push` run tested its merge commit. A `push` run ignores `pull_request` runs from its own branch, because those tested the branch merged with base. Gate jobs with `needs.<job>.outputs.skip != ''true''`, and gate only jobs that run the same way on both events: a fork PR run has no secrets, so it can stand in for a push run that would run more. The job that runs the action needs `permissions: actions: read, contents: read`. When the action can''t query the API, it reports an error and outputs `false`. The output is also `false` for other events and for re-runs'
+    value: '${{ steps.run-once.outputs.skip }}'
+
+runs:
+  using: "composite"
+  steps:
+    # Compute the default here, not in the metadata: the runner uses a metadata
+    # default only when with: omits the input, so an empty token that a caller
+    # forwards would not fall back to github.token.
+    - id: run-once
+      run: '"${GITHUB_ACTION_PATH}/main.sh"'
+      env:
+        GH_TOKEN: '${{ inputs.token || github.token }}'
+      shell: bash
