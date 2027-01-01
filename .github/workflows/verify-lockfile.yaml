@@ -1,0 +1,24 @@
+name: "🔒 Verify Lockfile"
+
+# Fails when actions.lock doesn't match the workflows, or when a locked commit
+# no longer belongs to the ref recorded for it. To fix a mismatch, run
+# `gh actions-lock` (https://github.com/github/gh-actions-lock) and commit the
+# result.
+
+on:
+  pull_request:
+  push:
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
