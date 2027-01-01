@@ -19,7 +19,7 @@ runs:
   using: "composite"
   steps:
     - if: inputs.release == 'true'
-      uses: projectdiscovery/actions/free-disk-space@v1
+      uses: $/free-disk-space
       with:
         llvm: 'false'
         php: 'false'

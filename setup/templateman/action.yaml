@@ -24,7 +24,7 @@ runs:
         echo "::error::token is empty: set it to a token that can read projectdiscovery/templateman"
         exit 1
       shell: bash
-    - uses: projectdiscovery/actions/setup/go@v1
+    - uses: $/setup/go
       with:
         go-version: '${{ inputs.go-version }}'
     - run: git config --global url."https://${TOKEN}@github.com/".insteadOf https://github.com/

@@ -57,7 +57,7 @@ runs:
     - uses: oven-sh/setup-bun@v2
       with:
         bun-version: latest
-    - uses: projectdiscovery/actions/setup/go@v1
+    - uses: $/setup/go
       with:
         go-version: stable
     - uses: actions/cache@v6

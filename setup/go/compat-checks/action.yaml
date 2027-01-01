@@ -18,8 +18,8 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: projectdiscovery/actions/setup/git@v1
-    - uses: projectdiscovery/actions/setup/go@v1
+    - uses: $/setup/git
+    - uses: $/setup/go
       with:
         go-version: '${{ inputs.go-version }}'
         go-version-file: ${{ inputs.go-version == '' && inputs.go-version-file || '' }}
@@ -49,7 +49,7 @@ runs:
         }
       working-directory: ${{ steps.get-basedir.outputs.basedir }}
       shell: bash
-    - uses: projectdiscovery/actions/goreleaser@v1
+    - uses: $/goreleaser
       if: ${{ inputs.release-test == 'true' }}
       with:
         workdir: ${{ steps.get-basedir.outputs.basedir }}
