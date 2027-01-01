@@ -73,7 +73,7 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: golangci/golangci-lint-action@v9
+    - uses: golangci/golangci-lint-action@v10
       with:
         version: ${{ inputs.version }}
         version-file: ${{ inputs.version-file }}
