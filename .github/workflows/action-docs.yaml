@@ -10,10 +10,10 @@ jobs:
   action-docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
       - uses: ./setup/git
       - run: npm i -g action-docs
       - run: find . -name action.yaml -exec bash .github/scripts/action-docs.sh {} \;
