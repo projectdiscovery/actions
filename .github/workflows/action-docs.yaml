@@ -14,7 +14,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v7
-      - uses: projectdiscovery/actions/setup/git@master
+      - uses: ./setup/git
       - run: npm i -g action-docs
       - run: find . -name action.yaml -exec bash .github/scripts/action-docs.sh {} \;
       - run: git push origin $GITHUB_REF_NAME
