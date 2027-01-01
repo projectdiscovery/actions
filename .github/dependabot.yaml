@@ -34,7 +34,6 @@ updates:
     groups:
       composites:
         patterns: ["*"]
-        exclude-patterns: ["projectdiscovery/actions*"]
     labels:
       - "Type: Maintenance"
 

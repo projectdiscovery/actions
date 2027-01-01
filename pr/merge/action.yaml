@@ -52,10 +52,10 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: projectdiscovery/actions/setup/git@v1
+    - uses: $/setup/git
       with:
         username: "${{ inputs.username }}"
-    - uses: projectdiscovery/actions/pr/get-pr-number@v1
+    - uses: $/pr/get-pr-number
       id: pr
       if: ${{ inputs.pr-number == '' }}
       with:
